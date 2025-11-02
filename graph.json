@@ -3,7 +3,7 @@
         {
             "id": "it_building",
             "name": "IT Building",
-            "x": 80,
+            "x": 95,
             "y": 350,
             "aliases": [
                 "IT Tower",
@@ -15,8 +15,8 @@
         {
             "id": "nsq_hostel",
             "name": "NSQ Girls Hostel",
-            "x": 150,
-            "y": 125,
+            "x": 165,
+            "y": 134,
             "aliases": []
         },
         {
@@ -36,14 +36,14 @@
         {
             "id": "iod_1",
             "name": "MBA in Innovation & Entrepreneurship",
-            "x": 290,
+            "x": 300,
             "y": 220,
             "aliases": []
         },
         {
             "id": "sofa",
             "name": "School of Fine Arts",
-            "x": 310,
+            "x": 315,
             "y": 365,
             "aliases": [
                 "SOFA Mess"
@@ -52,8 +52,8 @@
         {
             "id": "rk_restaurant",
             "name": "R.K. Restaurant",
-            "x": 340,
-            "y": 560,
+            "x": 403,
+            "y": 550,
             "aliases": []
         },
         {
@@ -114,7 +114,7 @@
         {
             "id": "sangeet_kala_academy",
             "name": "Vishwashanti Sangeet Kala Acedemy ",
-            "x": 505,
+            "x": 510,
             "y": 295,
             "aliases": []
         },
@@ -131,7 +131,7 @@
             "id": "vijaydurg_hostel",
             "name": "Vijaydurg Hostel",
             "x": 550,
-            "y": 615,
+            "y": 600,
             "aliases": [
                 "MANET Hostel"
             ]
@@ -139,22 +139,22 @@
         {
             "id": "manet_basketball_court",
             "name": "MANET Bakestball Court",
-            "x": 595,
-            "y": 610,
+            "x": 596,
+            "y": 605,
             "aliases": []
         },
         {
             "id": "manet",
             "name": "MANET",
-            "x": 650,
-            "y": 670,
+            "x": 647,
+            "y": 660,
             "aliases": []
         },
         {
             "id": "raj_auditorium",
             "name": "Raj Auditorium",
             "x": 665,
-            "y": 360,
+            "y": 362,
             "aliases": []
         },
         {
@@ -167,35 +167,35 @@
         {
             "id": "gurukul",
             "name": "MIT Vishwashnti Gurukul",
-            "x": 705,
+            "x": 704,
             "y": 490,
             "aliases": []
         },
         {
             "id": "main_gate",
             "name": "Main Gate",
-            "x": 790,
-            "y": 775,
+            "x": 778,
+            "y": 770,
             "aliases": []
         },
         {
             "id": "dome",
             "name": "World Peace Dome",
-            "x": 795,
-            "y": 475,
+            "x": 794,
+            "y": 473,
             "aliases": []
         },
         {
             "id": "cerebrospark_academy",
             "name": "Cerebrospark Academy",
-            "x": 805,
+            "x": 804,
             "y": 360,
             "aliases": []
         },
         {
             "id": "boat_club",
             "name": "Boat Club",
-            "x": 815,
+            "x": 810,
             "y": 300,
             "aliases": [
                 "Rowing Club"
@@ -204,15 +204,15 @@
         {
             "id": "raj_mess",
             "name": "Raj Mess",
-            "x": 855,
+            "x": 850,
             "y": 310,
             "aliases": []
         },
         {
             "id": "sport_complex",
             "name": "Sports Complex",
-            "x": 1110,
-            "y": 575,
+            "x": 1100,
+            "y": 565,
             "aliases": [
                 "Swimming Pool",
                 "MIT Basketball Court",
@@ -222,14 +222,14 @@
         {
             "id": "staff_quarters",
             "name": "Staff Quarters",
-            "x": 1170,
-            "y": 540,
+            "x": 1160,
+            "y": 538,
             "aliases": []
         },
         {
             "id": "junior_college",
             "name": "MIT Junior College",
-            "x": 1260,
+            "x": 1245,
             "y": 600,
             "aliases": []
         }

@@ -37,13 +37,40 @@ function drawNodes() {
 
     // Add nodes to the map
     graph.nodes.forEach((node) => {
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        
+        // Create circle for the node
         const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         circle.setAttribute('cx', node.x);
         circle.setAttribute('cy', node.y);
         circle.setAttribute('r', '6');
         circle.setAttribute('fill', '#666');
         circle.setAttribute('data-node-id', node.id);
-        svg.appendChild(circle);
+        circle.classList.add('node');
+        
+        // Create label for the node
+        const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        label.setAttribute('x', node.x);
+        label.setAttribute('y', node.y - 15);
+        label.setAttribute('class', 'node-label');
+        label.textContent = node.name;
+        
+        // Add hover events
+        circle.addEventListener('mouseenter', () => {
+            circle.setAttribute('r', '8');
+            label.classList.add('visible');
+        });
+        
+        circle.addEventListener('mouseleave', () => {
+            if (!circle.classList.contains('path-node')) {
+                circle.setAttribute('r', '6');
+            }
+            label.classList.remove('visible');
+        });
+        
+        group.appendChild(circle);
+        group.appendChild(label);
+        svg.appendChild(group);
     });
 
     populateDropdowns();
@@ -66,6 +93,7 @@ function drawEdge(x1, y1, x2, y2, color, width) {
     line.setAttribute('y2', y2);
     line.setAttribute('stroke', color);
     line.setAttribute('stroke-width', width);
+    line.classList.add('path-edge');
     svg.appendChild(line);
 }
 
@@ -82,13 +110,23 @@ function populateDropdowns() {
         a.name.localeCompare(b.name)
     );
 
-    // Add options for each node
+    // Add options for each node and its aliases
     sortedNodes.forEach((node) => {
+        // Add main name
         const startOption = createOption(node.id, node.name);
         const endOption = createOption(node.id, node.name);
-
         startSelect.appendChild(startOption);
         endSelect.appendChild(endOption);
+
+        // Add aliases if they exist
+        if (node.aliases && node.aliases.length > 0) {
+            node.aliases.forEach(alias => {
+                const startAliasOption = createOption(node.id, alias);
+                const endAliasOption = createOption(node.id, alias);
+                startSelect.appendChild(startAliasOption);
+                endSelect.appendChild(endAliasOption);
+            });
+        }
     });
 }
 
@@ -106,20 +144,23 @@ function clearPath() {
         lines[0].remove();
     }
 
-    // Reset node colors
+    // Reset node colors and remove path-node class
     const circles = svg.getElementsByTagName('circle');
     for (let circle of circles) {
         circle.setAttribute('fill', '#666');
+        circle.classList.remove('path-node');
+        circle.setAttribute('r', '6');
     }
 
-    // Remove node labels
-    const texts = svg.getElementsByTagName('text');
-    while (texts.length > 0) {
-        texts[0].remove();
-    }
+    // Hide path labels
+    const pathLabels = svg.querySelectorAll('.node-label.visible');
+    pathLabels.forEach(label => label.classList.remove('visible'));
 
     // Hide path info
-    document.getElementById('path-info').classList.add('hidden');
+    const pathInfo = document.getElementById('path-info');
+    pathInfo.classList.add('hidden');
+    document.getElementById('distance').textContent = '';
+    document.getElementById('path-sequence').textContent = '';
 
     if (graph.showAllEdges) {
         drawAllEdges();
@@ -143,8 +184,10 @@ function drawPath(result) {
     path.forEach((nodeId, index) => {
         const node = graph.getNodeInfo(nodeId);
         const circle = svg.querySelector(`circle[data-node-id="${nodeId}"]`);
+        const label = circle.parentNode.querySelector('.node-label');
         
-        // Set node color
+        // Set node color and class
+        circle.classList.add('path-node');
         if (index === 0) {
             circle.setAttribute('fill', '#4CAF50'); // Start node - green
         } else if (index === path.length - 1) {
@@ -153,13 +196,8 @@ function drawPath(result) {
             circle.setAttribute('fill', '#FFA500'); // Intermediate nodes - orange
         }
 
-        // Add node label
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', node.x);
-        text.setAttribute('y', node.y - 15); // Position above the node
-        text.setAttribute('class', 'node-label');
-        text.textContent = node.name;
-        svg.appendChild(text);
+        // Make label permanently visible for path nodes
+        label.classList.add('path-label');
     });
 
     // Update path info
@@ -167,9 +205,14 @@ function drawPath(result) {
     const distanceElement = document.getElementById('distance');
     const pathSequenceElement = document.getElementById('path-sequence');
 
+    // Update the content
     distanceElement.textContent = `Total Distance: ${distance} meters`;
     pathSequenceElement.textContent = `Path: ${path.map(id => graph.getNodeInfo(id).name).join(' → ')}`;
+
+    // Show the path info
     pathInfo.classList.remove('hidden');
+    pathInfo.classList.remove('animate__fadeOut');
+    pathInfo.classList.add('animate__fadeIn');
 }
 
 function findPath() {
