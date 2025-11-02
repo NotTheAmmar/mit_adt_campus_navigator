@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIT ADT Campus Navigator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>MIT ADT Campus Navigator</h1>
+        
+        <div class="controls">
+            <div class="location-selectors">
+                <select id="start-select" aria-label="Select start location">
+                    <option value="">Select Start Location</option>
+                </select>
+                <select id="end-select" aria-label="Select end location">
+                    <option value="">Select End Location</option>
+                </select>
+            </div>
+            <div class="buttons">
+                <button id="find-path">Find Path</button>
+                <button id="clear-path">Clear Path</button>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <img src="mit_map_sketch.png" alt="MIT ADT Campus Map" id="campus-map">
+            <svg id="map-overlay"></svg>
+        </div>
+
+        <div id="path-info" class="hidden">
+            <div id="distance"></div>
+            <div id="path-sequence"></div>
+        </div>
+    </div>
+
+    <script src="js/graph.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
