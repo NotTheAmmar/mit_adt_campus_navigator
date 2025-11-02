@@ -77,8 +77,13 @@ function populateDropdowns() {
     startSelect.innerHTML = '<option value="">Select Start Location</option>';
     endSelect.innerHTML = '<option value="">Select End Location</option>';
 
+    // Convert nodes to array and sort by name
+    const sortedNodes = Array.from(graph.nodes.values()).sort((a, b) => 
+        a.name.localeCompare(b.name)
+    );
+
     // Add options for each node
-    graph.nodes.forEach((node) => {
+    sortedNodes.forEach((node) => {
         const startOption = createOption(node.id, node.name);
         const endOption = createOption(node.id, node.name);
 
