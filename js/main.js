@@ -128,6 +128,53 @@ function populateDropdowns() {
             });
         }
     });
+
+    // Add event listeners to prevent selecting same node
+    startSelect.addEventListener('change', () => {
+        const selectedValue = startSelect.value;
+        
+        // Enable all options in end select first
+        Array.from(endSelect.options).forEach(option => {
+            option.disabled = false;
+        });
+
+        // Disable matching options in end select
+        if (selectedValue) {
+            Array.from(endSelect.options).forEach(option => {
+                if (option.value === selectedValue) {
+                    option.disabled = true;
+                }
+            });
+            
+            // If currently selected end node is the same as start, reset it
+            if (endSelect.value === selectedValue) {
+                endSelect.value = "";
+            }
+        }
+    });
+
+    endSelect.addEventListener('change', () => {
+        const selectedValue = endSelect.value;
+        
+        // Enable all options in start select first
+        Array.from(startSelect.options).forEach(option => {
+            option.disabled = false;
+        });
+
+        // Disable matching options in start select
+        if (selectedValue) {
+            Array.from(startSelect.options).forEach(option => {
+                if (option.value === selectedValue) {
+                    option.disabled = true;
+                }
+            });
+            
+            // If currently selected start node is the same as end, reset it
+            if (startSelect.value === selectedValue) {
+                startSelect.value = "";
+            }
+        }
+    });
 }
 
 function createOption(value, text) {
@@ -152,9 +199,26 @@ function clearPath() {
         circle.setAttribute('r', '6');
     }
 
-    // Hide path labels
-    const pathLabels = svg.querySelectorAll('.node-label.visible');
-    pathLabels.forEach(label => label.classList.remove('visible'));
+    // Hide all node labels and remove path-label class
+    const labels = svg.querySelectorAll('.node-label');
+    labels.forEach(label => {
+        label.classList.remove('visible');
+        label.classList.remove('path-label');
+    });
+
+    // Reset dropdown selections
+    const startSelect = document.getElementById('start-select');
+    const endSelect = document.getElementById('end-select');
+    startSelect.value = '';
+    endSelect.value = '';
+
+    // Re-enable all options in both dropdowns
+    Array.from(startSelect.options).forEach(option => {
+        option.disabled = false;
+    });
+    Array.from(endSelect.options).forEach(option => {
+        option.disabled = false;
+    });
 
     // Hide path info
     const pathInfo = document.getElementById('path-info');
